@@ -1,0 +1,56 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "GreenhouseIoT.DeviceSimulator/1.0.0": {
+        "dependencies": {
+          "GreenhouseIoT.Core": "1.0.0",
+          "GreenhouseIoT.Domain": "1.0.0"
+        },
+        "runtime": {
+          "GreenhouseIoT.DeviceSimulator.dll": {}
+        }
+      },
+      "GreenhouseIoT.Core/1.0.0": {
+        "dependencies": {
+          "GreenhouseIoT.Domain": "1.0.0"
+        },
+        "runtime": {
+          "GreenhouseIoT.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "GreenhouseIoT.Domain/1.0.0": {
+        "runtime": {
+          "GreenhouseIoT.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "GreenhouseIoT.DeviceSimulator/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "GreenhouseIoT.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "GreenhouseIoT.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,15 @@
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\bin\Debug\net8.0\GreenhouseIoT.Core.deps.json
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\bin\Debug\net8.0\GreenhouseIoT.Core.dll
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\bin\Debug\net8.0\GreenhouseIoT.Core.pdb
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\bin\Debug\net8.0\GreenhouseIoT.Domain.dll
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\bin\Debug\net8.0\GreenhouseIoT.Domain.pdb
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\obj\Debug\net8.0\GreenhouseIoT.Core.csproj.AssemblyReference.cache
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\obj\Debug\net8.0\GreenhouseIoT.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\obj\Debug\net8.0\GreenhouseIoT.Core.AssemblyInfoInputs.cache
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\obj\Debug\net8.0\GreenhouseIoT.Core.AssemblyInfo.cs
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\obj\Debug\net8.0\GreenhouseIoT.Core.csproj.CoreCompileInputs.cache
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\obj\Debug\net8.0\Greenhou.93C3415F.Up2Date
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\obj\Debug\net8.0\GreenhouseIoT.Core.dll
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\obj\Debug\net8.0\refint\GreenhouseIoT.Core.dll
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\obj\Debug\net8.0\GreenhouseIoT.Core.pdb
+C:\Users\Noa Green\OneDrive\Рабочий стол\GreenhouseIoT\src\GreenhouseIoT.Core\obj\Debug\net8.0\ref\GreenhouseIoT.Core.dll
