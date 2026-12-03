@@ -102,7 +102,7 @@ dotnet test src/GreenhouseIoT.Tests
 достаточно написать `MqttServerTransport`/`MqttDeviceClient` с тем же
 интерфейсом — `MainForm` и `DeviceSimulator` не заметят разницы.
 
-## Дальнейшее развитие (для максимальной оценки)
+## Дальнейшее развитие
 
 - Подключение реального ESP32 по Wi-Fi с датчиками DHT22 и датчиком
   влажности почвы вместо симулятора.
