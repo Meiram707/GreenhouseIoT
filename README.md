@@ -1,14 +1,30 @@
-# GreenhouseIoT — интеллектуальная система управления теплицей
+# GreenhouseIoT
 
-Прототип IoT-системы промышленной (точнее — агро-) автоматизации: датчики →
+Прототип интеллектуальной IoT-системы управления теплицей: датчики →
 контроллер → протокол передачи данных → сервер с базой данных →
-визуализация → интеллектуальный анализ. Тема из списка СРС4 (№3).
+визуализация → интеллектуальный анализ.
 
-Реального ESP32 и датчиков под рукой нет, поэтому «железо» честно
-симулируется программно — но вся архитектура (слои, интерфейсы, протокол
-поверх сокетов) написана именно так, как если бы на другом конце провода
-был настоящий контроллер. Переход на реальный ESP32 — это замена одного
-класса (`TcpDeviceClient`), а не переписывание проекта.
+Проект выполнен в рамках курса «Проектирование интеллектуальных систем
+промышленной автоматизации» (СРС4), тема №3 — IoT-система
+интеллектуального управления теплицей.
+
+Физического ESP32 и датчиков в проекте нет — аппаратная часть честно
+симулируется программно. Архитектура при этом спроектирована так, будто
+на другом конце провода работает настоящий контроллер: переход на
+реальное железо сводится к замене одного класса (`TcpDeviceClient`),
+а не к переписыванию системы.
+
+## Возможности
+
+- Сбор данных с четырёх виртуальных датчиков (температура, влажность
+  воздуха, влажность почвы, освещённость) в реальном времени
+- Передача данных между устройством и сервером по сети (TCP + JSON)
+- Автоматическое управление исполнительными механизмами по пороговым
+  правилам (вентилятор, насос полива, обогреватель, фитолампа)
+- Оповещения при выходе показаний за допустимый диапазон
+- Визуализация: живые графики, журнал показаний, панель состояния
+- CRUD-интерфейс для редактирования пороговых правил
+- Юнит-тесты на ключевую бизнес-логику (xUnit)
 
 ## Структура решения
 
@@ -18,7 +34,7 @@ GreenhouseIoT/
 │   ├── GreenhouseIoT.Domain/          сущности, интерфейсы, абстрактные классы, исключения
 │   ├── GreenhouseIoT.Core/            датчики/актуаторы, стратегии, DecisionEngine,
 │   │                                   репозитории (JSON + опционально SQLite), TCP-протокол
-│   ├── GreenhouseIoT.DeviceSimulator/ консольное приложение — играет роль ESP32
+│   ├── GreenhouseIoT.DeviceSimulator/ консольное приложение в роли ESP32
 │   ├── GreenhouseIoT.App/             WinForms: дашборд, сервер, CRUD порогов
 │   └── GreenhouseIoT.Tests/           юнит-тесты (xUnit)
 ├── docs/
@@ -26,13 +42,19 @@ GreenhouseIoT/
 └── README.md
 ```
 
-## Как собрать и запустить (нужен .NET 8 SDK + Windows для GreenhouseIoT.App)
+## Требования
 
-Решение без `.sln`-файла специально — чтобы ничего не сломалось при
-генерации вручную. Создай его сам одной командой (один раз):
+- .NET 8 SDK
+- Windows — для сборки и запуска `GreenhouseIoT.App` (Windows Forms)
+- `GreenhouseIoT.Domain`, `.Core`, `.DeviceSimulator` и `.Tests` —
+  обычные библиотеки `net8.0`, собираются на Windows, Linux и macOS
+
+## Сборка
+
+Решение сознательно поставляется без `.sln`-файла. Сгенерировать его
+можно одной командой из корня репозитория:
 
 ```bash
-cd GreenhouseIoT
 dotnet new sln -n GreenhouseIoT
 dotnet sln add src/GreenhouseIoT.Domain/GreenhouseIoT.Domain.csproj
 dotnet sln add src/GreenhouseIoT.Core/GreenhouseIoT.Core.csproj
@@ -41,72 +63,69 @@ dotnet sln add src/GreenhouseIoT.App/GreenhouseIoT.App.csproj
 dotnet sln add src/GreenhouseIoT.Tests/GreenhouseIoT.Tests.csproj
 ```
 
-После этого просто открой папку `GreenhouseIoT` в Visual Studio (или
-`GreenhouseIoT.sln` двойным кликом) — все 5 проектов появятся в
-Solution Explorer.
+После этого решение можно открыть в Visual Studio (`GreenhouseIoT.sln`)
+— все пять проектов появятся в Solution Explorer.
 
-**Важно:** `GreenhouseIoT.App` использует Windows Forms (`net8.0-windows`)
-и соберётся только на Windows. `Domain`, `Core`, `DeviceSimulator` и
-`Tests` — обычные `net8.0`, собираются и на Windows, и на Linux/macOS.
+## Запуск
 
-### Запуск прототипа (две программы одновременно)
+Прототип состоит из двух независимых процессов, которые запускаются
+одновременно:
 
-1. Запусти **GreenhouseIoT.App** (F5 в Visual Studio, или
-   `dotnet run --project src/GreenhouseIoT.App`) — поднимется окно
-   дашборда и сервер на `127.0.0.1:5050`.
-2. Запусти **GreenhouseIoT.DeviceSimulator** отдельно
-   (`dotnet run --project src/GreenhouseIoT.DeviceSimulator`) — это
-   «ESP32», который раз в секунду шлёт показания датчиков серверу.
-3. В окне приложения начнут обновляться графики, таблица показаний и,
-   при выходе значений за пороги, — исполнительные механизмы и
-   оповещения.
+```bash
+# 1. Сервер и дашборд — поднимает TCP-сервер на 127.0.0.1:5050
+dotnet run --project src/GreenhouseIoT.App
 
-### Запуск тестов
+# 2. Симулятор устройства — раз в секунду отправляет показания на сервер
+dotnet run --project src/GreenhouseIoT.DeviceSimulator
+```
+
+После подключения устройства на дашборде появляются живые графики,
+журнал показаний и, при выходе значений за пороги, — реакция
+исполнительных механизмов и оповещения.
+
+## Тестирование
 
 ```bash
 dotnet test src/GreenhouseIoT.Tests
 ```
 
-## Архитектура и где искать требуемые элементы ООП
+## Архитектура и принципы ООП
 
-| Требование               | Где реализовано                                                                                                                                                |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Инкапсуляция             | `SensorReading`, `ThresholdSetting` — приватный сеттер `Id`, валидация в конструкторах                                                                         |
-| Наследование             | `SensorBase` → 4 датчика; `ActuatorBase` → 4 актуатора (`Core/Devices`)                                                                                        |
-| Полиморфизм              | `IControlStrategy` — `BelowMinStrategy` / `AboveMaxStrategy` вызываются единообразно через интерфейс                                                           |
-| Абстракция               | `ISensor`, `IActuator`, `IRepository<T>`, `IDataTransport`, `IControlStrategy`, `INotifier` (`Domain`)                                                         |
-| Коллекции                | `List<T>`, `Dictionary<K,V>` (пороги/актуаторы), `Queue<T>` и `Stack<T>` (история оповещений, `AlertService`)                                                  |
-| Исключения               | `SensorOutOfRangeException`, `DataTransportException`, `RepositoryException` + try/catch в `Transport.cs`, `MainForm.cs`                                       |
-| GUI                      | Windows Forms, `GreenhouseIoT.App` (построен в коде, без .Designer.cs/.resx)                                                                                   |
-| БД + CRUD                | `JsonFileRepository<T>` (работает из коробки) + готовый, но закомментированный `SqliteRepository<T>` на тот же интерфейс; CRUD-экран — `ThresholdSettingsForm` |
-| Протокол передачи данных | `TcpServerTransport` / `TcpDeviceClient` — NDJSON поверх TCP-сокетов, архитектурно заменяемо на MQTT (см. ниже)                                                |
-| Тестирование             | `GreenhouseIoT.Tests` (xUnit): DecisionEngine, репозиторий, доменные сущности                                                                                  |
+| Принцип / требование     | Реализация                                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Инкапсуляция             | `SensorReading`, `ThresholdSetting` — приватный сеттер `Id`, валидация в конструкторах                                                |
+| Наследование             | `SensorBase` → 4 датчика; `ActuatorBase` → 4 актуатора (`Core/Devices`)                                                               |
+| Полиморфизм              | `IControlStrategy`: `BelowMinStrategy` и `AboveMaxStrategy` вызываются единообразно через интерфейс                                   |
+| Абстракция               | `ISensor`, `IActuator`, `IRepository<T>`, `IDataTransport`, `IControlStrategy`, `INotifier` (`Domain`)                                |
+| Коллекции                | `List<T>`, `Dictionary<K,V>`, `Queue<T>` и `Stack<T>` (история оповещений в `AlertService`)                                           |
+| Исключения               | `SensorOutOfRangeException`, `DataTransportException`, `RepositoryException` + обработка в `Transport.cs`, `MainForm.cs`              |
+| GUI                      | Windows Forms (`GreenhouseIoT.App`), построен в коде                                                                                  |
+| БД и CRUD                | `JsonFileRepository<T>` «из коробки» + альтернативная реализация на SQLite на том же интерфейсе; CRUD-экран — `ThresholdSettingsForm` |
+| Протокол передачи данных | `TcpServerTransport` / `TcpDeviceClient` — NDJSON поверх TCP, архитектурно заменяемо на MQTT                                          |
+| Тестирование             | `GreenhouseIoT.Tests` (xUnit): движок решений, репозиторий, доменные сущности                                                         |
 
-## Если нужна «настоящая» СУБД вместо файлового JSON
+## Расширение
 
-В `Core/Repositories/Repositories.cs` внизу файла есть закомментированный
-класс `SqliteRepository<T>`, реализующий тот же интерфейс `IRepository<T>`.
-Чтобы включить:
+**SQLite вместо файлового JSON-хранилища.** В
+`Core/Repositories/Repositories.cs` есть готовая реализация
+`SqliteRepository<T>` на том же интерфейсе `IRepository<T>`. Для
+активации достаточно подключить пакет NuGet `Microsoft.Data.Sqlite` и
+заменить создание репозитория в `MainForm.cs` — остальной код не
+меняется.
 
-1. Добавь пакет NuGet `Microsoft.Data.Sqlite` в `GreenhouseIoT.Core`.
-2. Раскомментируй класс.
-3. В `MainForm.cs` замени `new JsonFileRepository<...>(...)` на
-   `new SqliteRepository<...>(...)`.
-
-Остальной код не меняется — в этом смысл интерфейса `IRepository<T>`.
-
-## Если нужен настоящий MQTT вместо TCP
-
-Текущий протокол (`TcpServerTransport` / `TcpDeviceClient`) реализует
-интерфейс `IDataTransport`. Для перехода на MQTT (пакет `MQTTnet`)
-достаточно написать `MqttServerTransport`/`MqttDeviceClient` с тем же
-интерфейсом — `MainForm` и `DeviceSimulator` не заметят разницы.
+**MQTT вместо TCP.** Протокол передачи данных скрыт за интерфейсом
+`IDataTransport`. Реализация `MqttServerTransport` / `MqttDeviceClient`
+(например, на базе `MQTTnet`) подключается без изменений в `MainForm`
+и `DeviceSimulator`.
 
 ## Дальнейшее развитие
 
 - Подключение реального ESP32 по Wi-Fi с датчиками DHT22 и датчиком
-  влажности почвы вместо симулятора.
-- Прогноз на основе ML (например, простая регрессия по истории NDVI/
-  влажности) — задел уже есть в `DecisionEngine`.
-- Мобильный клиент (просмотр показаний и оповещений).
-- Шифрование TCP-канала (TLS) — вопрос безопасности IoT-устройств.
+  влажности почвы вместо симулятора
+- Прогноз на основе ML по истории показаний
+- Мобильный клиент для просмотра показаний и оповещений
+- TLS-шифрование канала передачи данных
+
+## Автор
+
+Ержанов Мейрам, Kazakh Agrotechnical University им. С. Сейфуллина
